@@ -26,6 +26,7 @@ jobs:
           python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install 'kokoro==0.9.4' 'misaki[ja,zh]==0.9.4' 'transformers<5' opencc-python-reimplemented soundfile
           python -m spacy download en_core_web_sm
+          python -m unidic download
       - name: Generate all audio banks
         run: python tocfl_audio_builder.py
       - uses: actions/upload-artifact@v4
