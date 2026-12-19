@@ -1,0 +1,45 @@
+name: TOCFL MP3 audio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tocfl-audio.yml']
+permissions:
+  contents: write
+concurrency:
+  group: tocfl-audio
+  cancel-in-progress: false
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install speech synthesis
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'kokoro==0.9.4' 'misaki[ja,zh]==0.9.4' 'transformers<5' opencc-python-reimplemented soundfile
+          python -m spacy download en_core_web_sm
+      - name: Generate all audio banks
+        run: python tocfl_audio_builder.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tocfl-audio-files
+          path: generated-audio/
+          retention-days: 7
+      - name: Save audio data to main
+        run: |
+          cp generated-audio/tocfl_audio_* .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tocfl_audio_*.mp3 tocfl_audio_manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate TOCFL study audio"
+            git push origin HEAD:main
+          fi
