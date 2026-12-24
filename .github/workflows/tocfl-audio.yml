@@ -36,7 +36,7 @@ jobs:
                     python -m spacy download en_core_web_sm
           python -m pip install unidic
           python -m unidic download
-          python -c "from cutlet import Cutlet; print(Cutlet().romaji('日本語'))"
+                    python -c "from fugashi import Tagger; print(Tagger()('日本語'))"
       - name: Generate audio
         run: python tocfl_audio_builder.py --deck "${{ matrix.deck }}"
       - uses: actions/upload-artifact@v4
