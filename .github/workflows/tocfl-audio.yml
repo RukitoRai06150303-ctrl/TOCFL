@@ -7,12 +7,15 @@ on:
         description: "Reuse existing MP3 banks"
         type: boolean
         required: false
-        default: false
+        default: true
+
 permissions:
   contents: read
+
 concurrency:
   group: tocfl-audio
   cancel-in-progress: false
+
 jobs:
   generate:
     if: github.ref == 'refs/heads/main' && !inputs.reuse_existing
@@ -24,21 +27,30 @@ jobs:
         deck: [B1, B2, PICK, PICK2]
     steps:
       - uses: actions/checkout@v4
+
+      - name: Update app from ZIP
+        run: |
+          if ! grep -q 'def reuse_existing(' tocfl_audio_builder.py; then
+            unzip -o tocfl-vocab-background.zip index.html tocfl_audio_builder.py
+          fi
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Install speech synthesis
         run: |
           sudo apt-get update -q
           sudo apt-get install -y ffmpeg espeak-ng
           python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install 'kokoro==0.9.4' 'misaki[ja,zh]==0.9.4' 'transformers<5' opencc-python-reimplemented soundfile unidic-lite
-                    python -m spacy download en_core_web_sm
-          python -m pip install unidic
+          python -m pip install 'kokoro==0.9.4' 'misaki[ja,zh]==0.9.4' 'transformers<5' opencc-python-reimplemented soundfile unidic-lite unidic
+          python -m spacy download en_core_web_sm
           python -m unidic download
-                    python -c "from fugashi import Tagger; print(Tagger()('日本語'))"
+          python -c "from fugashi import Tagger; print(Tagger()('日本語'))"
+
       - name: Generate audio
         run: python tocfl_audio_builder.py --deck "${{ matrix.deck }}"
+
       - uses: actions/upload-artifact@v4
         with:
           name: vocab-audio-${{ matrix.deck }}
@@ -52,33 +64,47 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Update app from ZIP
+        run: |
+          if ! grep -q 'def reuse_existing(' tocfl_audio_builder.py; then
+            unzip -o tocfl-vocab-background.zip index.html tocfl_audio_builder.py
+          fi
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Install dependencies
         run: python -m pip install numpy
+
       - uses: actions/download-artifact@v4
         if: ${{ !inputs.reuse_existing }}
         with:
           pattern: vocab-audio-*
           path: audio-parts/
+
       - name: Combine audio
         if: ${{ !inputs.reuse_existing }}
         run: python tocfl_audio_builder.py --combine audio-parts --out generated-audio
+
       - name: Reuse existing audio
         if: ${{ inputs.reuse_existing }}
         run: python tocfl_audio_builder.py --reuse . --out generated-audio
-      - name: Save audio data to main
+
+      - name: Save audio and updated app
         run: |
           cp generated-audio/tocfl_audio_* .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tocfl_audio_*.mp3 tocfl_audio_manifest.json
+          git add index.html tocfl_audio_builder.py tocfl_audio_*.mp3 tocfl_audio_manifest.json
           if ! git diff --cached --quiet; then
-            git commit -m "Generate TOCFL study audio"
+            git commit -m "Update TOCFL background audio"
             git push origin HEAD:main
           fi
+          
