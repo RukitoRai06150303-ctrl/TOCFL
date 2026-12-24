@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TOCFL 単語帳｜音声・厳選②</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TOCFL 単語帳｜MP3・厳選②</title><style>
 :root{color-scheme:light;--ink:#20333f;--muted:#627784;--line:#d9e3e7;--accent:#176b83;--bg:#f2f6f7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}header{padding:22px 16px;background:#1d3c4d;color:#fff}header div,main{max-width:800px;margin:auto}h1{font-size:23px;margin:0}header p{font-size:13px;margin:4px 0 0;color:#d5e5eb}main{padding:12px 10px 35px}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:5px 0 1px}.tabs,.filters{display:grid;gap:6px}.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs span{white-space:nowrap}.filters{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}.choice input,.ratings input{position:absolute;opacity:0;width:1px;height:1px}.choice span,.ratings span{display:block;border:1px solid var(--line);background:white;border-radius:9px;text-align:center;padding:9px 3px;cursor:pointer;touch-action:manipulation}.tabs span{font-weight:700;font-size:18px}.tabs small{display:block;font-size:11px;font-weight:400}.choice input:checked+span{background:var(--accent);border-color:var(--accent);color:white}.choice input:focus-visible+span,.ratings input:focus-visible+span,summary:focus-visible{outline:3px solid #80c9de}.filters span{font-size:12px;white-space:nowrap}.hint{font-size:12px;color:var(--muted);margin:9px 0 0}.word{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:white;border-radius:12px;padding:12px 8px;margin:6px 0;min-height:76px}.num{font-size:11px;color:var(--muted);width:24px;flex-shrink:0;text-align:center}.word details{flex:1;min-width:0}.word summary{font-size:24px;line-height:1.35;font-weight:700;cursor:pointer;overflow-wrap:anywhere;list-style:none}.word summary::-webkit-details-marker{display:none}.word summary:after{content:' ＋';font-size:12px;color:var(--muted);font-weight:400}.word details[open] summary:after{content:' −'}.pinyin{color:#497385;font-size:13px;margin-top:4px}.meaning{font-size:14px;margin-top:3px;overflow-wrap:anywhere}.ratings{display:flex;gap:4px;flex-shrink:0}.ratings span{font-size:13px;font-weight:700;min-width:42px;padding:10px 6px;color:#637783}.ratings .ok input:checked+span{background:#e0f3e8;color:#147044;border-color:#79b996}.ratings .ng input:checked+span{background:#fff0ed;color:#ab4736;border-color:#e6a398}.word:has(.ok input:checked){border-left:4px solid #6fb48c}.word:has(.ng input:checked){border-left:4px solid #de927f}button,input,select{font:inherit}button{background:#fff;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}.audio{padding:7px 9px;font-size:16px}input[type=search]{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin-top:9px}.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tools button{font-size:12px}.stats{font-size:13px;color:var(--muted);margin-top:8px}.section h2{font-size:16px;margin:14px 3px 5px}.empty{display:none;padding:20px;text-align:center;background:white;border-radius:12px;color:var(--muted)}[hidden]{display:none!important}
 /* Native HTML radio controls + CSS: works even when scripts are disabled in a modern browser. */
 main:has(#level-b1:checked) :is(#B2,#PICK,#PICK2),main:has(#level-b2:checked) :is(#B1,#PICK,#PICK2),main:has(#level-pick:checked) :is(#B1,#B2,#PICK2),main:has(#level-pick2:checked) :is(#B1,#B2,#PICK){display:none}main:has(#filter-ng:checked) .word:not(:has(.ng input:checked)),main:has(#filter-ok:checked) .word:not(:has(.ok input:checked)),main:has(#filter-new:checked) .word:has(.ratings input:checked){display:none}
@@ -10,8 +10,19 @@ main:has(#filter-ng:checked) .section:not(:has(.word:not([hidden]) .ng input:che
 @media(max-width:380px){.player-buttons button{font-size:12px;padding:7px 5px}}
 
 .audio-warning{padding:9px 10px;margin:6px 0 10px;border-radius:8px;background:#fff4df;border:1px solid #ecd8a9;color:#72520e;font-size:12px;line-height:1.5}.player-panel{border:2px solid #aac7d1;box-shadow:0 2px 7px #1d3c4d12}.player-buttons .play-main{flex:1 0 100%;font-size:16px;min-height:48px}.player-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}.player-tools button{font-size:12px;min-height:38px}.player-tools button:disabled{opacity:.55}.player-tools .hint{margin:0;flex:1;min-width:110px}.tabs span{font-size:17px}.tabs small{font-size:10px}@media(max-width:380px){.tabs span{font-size:15px}.tabs small{font-size:9px}}
-</style></head><body><header><div><h1>TOCFL 単語帳</h1><p>音声対応・増量版｜B1・B2 各1,000語＋厳選① 206項目＋厳選② 226項目</p></div></header><main><div class="sticky"><div class="panel"><div class="tabs"><label class="choice"><input type="radio" name="level" id="level-b1" value="B1" checked><span>B1<small>進階級</small></span></label><label class="choice"><input type="radio" name="level" id="level-b2" value="B2"><span>B2<small>高階級</small></span></label><label class="choice"><input type="radio" name="level" id="level-pick" value="PICK"><span>厳選①<small>206項目</small></span></label><label class="choice"><input type="radio" name="level" id="level-pick2" value="PICK2"><span>厳選②<small>226項目</small></span></label></div><div class="filters"><label class="choice"><input type="radio" name="filter" id="filter-all" value="all" checked><span>すべて</span></label><label class="choice"><input type="radio" name="filter" id="filter-ng" value="ng" ><span>NGだけ</span></label><label class="choice"><input type="radio" name="filter" id="filter-ok" value="ok" ><span>OKだけ</span></label><label class="choice"><input type="radio" name="filter" id="filter-new" value="new" ><span>未判定</span></label></div><p class="hint">単語を押して意味を見る → OK または NG を選ぶ。NGだけで復習。</p><div class="stats" id="stats" hidden></div><div class="js" hidden><input type="search" id="search" placeholder="単語・拼音・日本語を検索" aria-label="単語検索"><div class="tools"><button id="closeAll">意味をすべて隠す</button><button id="openAll">意味をすべて表示</button></div></div></div></div><section class="panel player-panel" id="audioPlayer">
-<div class="player-head"><h2>音声・連続再生</h2><span class="player-meta" id="playerCount">対象：選択中の単語</span></div><div id="audioPreviewWarning" class="audio-warning" role="status"><b>プレビューでは音声が再生できない場合があります。</b><br>ボタンが灰色のままなら、更新したGitHub公開ページをSafariで開いてください。</div>
+
+.bg-panel{border:2px solid #7cafaa;background:#f6fffc;box-shadow:0 2px 8px #00685812}.bg-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.bg-heading h2{margin:0}.bg-tag{font-size:11px;background:#dcefe8;color:#215949;border-radius:7px;padding:3px 7px}#bgPrepare{margin-top:10px;display:block;width:100%;min-height:48px;font-size:16px;background:#17745d;border-color:#17745d}#bgPrepare:disabled{opacity:.5}#bgAudioWrap{margin:10px 0 3px;padding:10px;border:1px solid #bed7d0;background:white;border-radius:10px}#backgroundAudio{width:100%;max-width:100%;margin-top:6px}.bg-actions{display:flex;align-items:center;gap:8px;margin-top:8px}.bg-link{background:white;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-decoration:none;font-size:14px}.bg-link[hidden]{display:none!important}
+#bgStatus[data-state="ready"]{color:#155c40;background:#e2f6ea;border-radius:8px;padding:8px}
+#bgStatus[data-state="error"]{color:#82510a;background:#fff2d9;border-radius:8px;padding:8px}
+</style></head><body><header><div><h1>TOCFL 単語帳</h1><p>MP3バックグラウンド再生 v2｜B1・B2 各1,000語＋厳選① 206項目＋厳選② 226項目</p></div></header><main><div class="sticky"><div class="panel"><div class="tabs"><label class="choice"><input type="radio" name="level" id="level-b1" value="B1" checked><span>B1<small>進階級</small></span></label><label class="choice"><input type="radio" name="level" id="level-b2" value="B2"><span>B2<small>高階級</small></span></label><label class="choice"><input type="radio" name="level" id="level-pick" value="PICK"><span>厳選①<small>206項目</small></span></label><label class="choice"><input type="radio" name="level" id="level-pick2" value="PICK2"><span>厳選②<small>226項目</small></span></label></div><div class="filters"><label class="choice"><input type="radio" name="filter" id="filter-all" value="all" checked><span>すべて</span></label><label class="choice"><input type="radio" name="filter" id="filter-ng" value="ng" ><span>NGだけ</span></label><label class="choice"><input type="radio" name="filter" id="filter-ok" value="ok" ><span>OKだけ</span></label><label class="choice"><input type="radio" name="filter" id="filter-new" value="new" ><span>未判定</span></label></div><p class="hint">単語を押して意味を見る → OK または NG を選ぶ。NGだけで復習。</p><div class="stats" id="stats" hidden></div><div class="js" hidden><input type="search" id="search" placeholder="単語・拼音・日本語を検索" aria-label="単語検索"><div class="tools"><button id="closeAll">意味をすべて隠す</button><button id="openAll">意味をすべて表示</button></div></div></div></div><section class="panel bg-panel" id="backgroundPanel">
+<div class="bg-heading"><h2>バックグラウンド再生（MP3）</h2><span class="bg-tag">画面ロック向け</span></div>
+<p class="hint">中国語 → 日本語を1本のMP3で連続再生。全単語（間隔1秒）は直接再生、NGだけ・検索結果などは専用MP3を準備します。再生開始後は画面をロックできます。</p>
+<button type="button" class="primary" id="bgPrepare" disabled>MP3を準備</button>
+<p class="player-status" id="bgStatus" role="status">音声機能を準備中。操作できない場合はSafariのGitHub公開ページで開いてください。</p>
+<div id="bgAudioWrap" hidden><p id="bgTrackInfo" class="hint"></p><audio id="backgroundAudio" controls preload="metadata" aria-label="バックグラウンド音声再生"></audio><div class="bg-actions"><button type="button" id="bgPlay" class="primary">▶ 再生</button><a id="bgDownload" class="bg-link" hidden download>MP3を保存</a><button type="button" id="bgClear" hidden>クリア</button></div><button type="button" id="bgFallback" hidden>全音声を読み込んで再準備</button></div>
+<p class="hint">再生速度・中国語と日本語の間隔は下の通常音声欄で変更できます。初回は音声ファイルの読み込みが必要です。実際に音が鳴り始めてから画面をロックしてください。合成音声のため、台湾での発音と異なる場合があります。</p>
+</section><section class="panel player-panel" id="audioPlayer">
+<div class="player-head"><h2>通常の音声・連続再生</h2><span class="player-meta" id="playerCount">対象：選択中の単語</span></div><div id="audioPreviewWarning" class="audio-warning" role="status"><b>プレビューでは音声が再生できない場合があります。</b><br>ボタンが灰色のままなら、更新したGitHub公開ページをSafariで開いてください。</div>
 <p class="hint" id="playerScope">選択中のレベル・絞り込みに合わせて再生します。</p>
 <label class="player-switch"><input type="checkbox" id="tapSpeak" checked disabled> 単語をタップして意味を開くと中国語音声を再生</label>
 <div class="player-settings"><label>再生速度<select id="playerRate" disabled><option value=".75">ゆっくり (0.75×)</option><option value=".9" selected>通常 (0.9×)</option><option value="1">標準 (1.0×)</option><option value="1.15">速め (1.15×)</option></select></label><label>中国語から日本語までの間隔<select id="playerGap" disabled><option value="400">0.4秒</option><option value="1000" selected>1秒</option><option value="2000">2秒</option><option value="3000">3秒</option></select></label></div>
@@ -41,14 +52,16 @@ function draw(){for(let l of LEVELS){$(l).querySelector('.words').innerHTML=db[l
 function updateEmpty(){for(let l of LEVELS){let f=filter();$(l).dataset.empty=String(!Array.from($(l).querySelectorAll('.word')).some(r=>!r.hidden&&(f==='all'||(f==='new'?!r.querySelector('.ratings input:checked'):r.querySelector('.ratings input:checked')?.value===f))))}}function stats(){updateEmpty();let a=db[level()],ok=a.filter(x=>x.s===1).length,ng=a.filter(x=>x.s>=2).length;$('stats').textContent=`${levelName(level())}：OK ${ok} / ${a.length}語　NG ${ng}語　未判定 ${a.length-ok-ng}語`;updatePlayerScope()}
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s/g,'')}function search(){let q=norm($('search').value);document.querySelectorAll('.word').forEach(r=>{r.hidden=!!q&&!norm(r.querySelector('details').textContent).includes(q)})}
 $('level-'+safeLevel(db.settings?.level).toLowerCase()).checked=true;const initialFilter=['all','ng','ok','new'].includes(db.settings?.filter)?db.settings.filter:'all';$('filter-'+initialFilter).checked=true;draw();document.querySelectorAll('.js').forEach(e=>e.hidden=false);$('stats').hidden=false;$('quizFallback').hidden=true;save();
-document.addEventListener('change',e=>{let t=e.target;if(t.name==='level'){ $('filter-all').checked=true; $('search').value='';search();stats();save()}else if(t.name==='filter'){stats();save()}else if(t.matches('.ratings input')){let r=t.closest('.word'),l=r.dataset.level,i=+r.dataset.id.split('-')[1];db[l][i].s=t.value==='ok'?1:3;save();stats()}});
+document.addEventListener('change',e=>{let t=e.target;if(t.name==='level'){ $('filter-all').checked=true; $('search').value='';search();stats();save()}else if(t.name==='filter'){stats();save()}else if(t.matches('.ratings input')){let r=t.closest('.word'),l=r.dataset.level,i=+r.dataset.id.split('-')[1];db[l][i].s=t.value==='ok'?1:3;save();stats();if(filter()!=='all')invalidateBackground()}});
 $('search').addEventListener('input',()=>{search();updateEmpty()});for(const [id,open] of [['closeAll',false],['openAll',true]])$(id).onclick=()=>$(level()).querySelectorAll('.word details').forEach(d=>{if(d.closest('.word').getClientRects().length)d.open=open});
 // Audio player. A single playback session controls both taps and continuous speech.
 const supported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 const synth=supported?window.speechSynthesis:null;
+let pauseBackground=()=>{},invalidateBackground=()=>{};
 let player={items:[],i:0,state:'idle',scope:'',token:0,timer:null,watchdog:null,utterance:null};
 const filterNames={all:'すべて',ok:'OKだけ',ng:'NGだけ',new:'未判定'};
-for(const id of ['tapSpeak','playerRate','playerGap','voiceTest'])$(id).disabled=!supported;
+for(const id of ['tapSpeak','voiceTest'])$(id).disabled=!supported;
+for(const id of ['playerRate','playerGap'])$(id).disabled=false;
 const rateValues=['.75','.9','1','1.15'],gapValues=['400','1000','2000','3000'];
 $('tapSpeak').checked=db.settings?.tapSpeak!==false;
 $('playerRate').value=rateValues.includes(db.settings?.playerRate)?db.settings.playerRate:'.9';
@@ -141,7 +154,7 @@ function playCurrent(){
  }));
 }
 function beginPlayer(){
- if(!supported){setStatus('このブラウザは音声再生に対応していません。');return}
+ pauseBackground(); if(!supported){setStatus('このブラウザは音声再生に対応していません。');return}
  const items=playerItems();
  if(!items.length){setStatus('対象の単語がありません。レベル・絞り込みを変更してください。');return}
  cancelSpeech();player.items=items;player.i=0;player.scope=scopeName();player.state='playing';playCurrent();
@@ -154,7 +167,7 @@ $('playPause').onclick=()=>{
 $('playStop').onclick=()=>stopPlayer('連続再生を停止しました。',true);
 $('playNext').onclick=()=>{if(player.state==='playing'||player.state==='paused'){cancelSpeech();player.i++;player.state='playing';playCurrent()}};
 function playWord(word){
- if(!supported){setStatus('このブラウザは音声再生に対応していません。');return}
+ pauseBackground(); if(!supported){setStatus('このブラウザは音声再生に対応していません。');return}
  const hadRun=player.state==='playing'||player.state==='paused';
  stopPlayer(hadRun?'連続再生を停止し、タップした単語を再生します。':'中国語を再生中：'+word,true);
  const token=player.token;
@@ -169,35 +182,185 @@ document.addEventListener('click',e=>{
  }
 });
 $('voiceTest').onclick=()=>{
- if(!supported)return;
+ pauseBackground(); if(!supported)return;
  stopPlayer('音声チェック：中国語「你好」→ 日本語「こんにちは」',true);
  const token=player.token;
  say('你好','zh-TW',token,()=>{if(token!==player.token)return;say('こんにちは','ja-JP',token,()=>{setStatus('音声チェック終了。両方聞こえましたか？聞こえない場合は端末音量と読み上げ音声を確認してください。');voiceStatus()})});
 };
 function scopeChanged(){
- if(player.state==='playing'||player.state==='paused')stopPlayer('再生範囲が変わったため停止しました。',true);
+ invalidateBackground(); if(player.state==='playing'||player.state==='paused')stopPlayer('再生範囲が変わったため停止しました。',true);
  else if(player.items.length)stopPlayer('再生範囲を変更しました。',true);
  updatePlayerScope();
 }
 document.addEventListener('change',e=>{if(e.target.name==='level'||e.target.name==='filter')scopeChanged()});
 $('search').addEventListener('input',scopeChanged);
-window.addEventListener('pagehide',()=>cancelSpeech());
+window.addEventListener('pagehide',()=>{if(player.utterance||player.state!=='idle')cancelSpeech()});
 $('playerWord').textContent='—';$('playerMeaning').textContent='';progress(0);clearHighlight();
 updatePlayerScope();
 if(supported){$('audioPreviewWarning').hidden=true;setStatus('中国語 → 日本語 → 次の単語。端末の音声を使用します。');voiceStatus()}
 else{$('audioPreviewWarning').textContent='このブラウザは音声合成に対応していません。Safariなどで開いてください。';$('tapSpeak').disabled=true;setStatus('音声再生に対応しているブラウザで開いてください。')}
 
+// Background audio mode: prepare one tag-free continuous MP3 before playback.
+// All filtering and assembling happens while the page is active, not under the lock screen.
+const bgAudio=$('backgroundAudio');
+let bg={token:0,source:null,objectUrl:null,scope:'',count:0,duration:0,preparing:false,stream:false,controller:null};
+const bgStatus=(message,state='info')=>{$('bgStatus').textContent=message;$('bgStatus').dataset.state=state};
+let manifestPromise=null;
+function fetchAudioManifest(){
+ if(!manifestPromise)manifestPromise=(async()=>{
+   const response=await fetch(new URL('tocfl_audio_manifest.json',document.baseURI),{cache:'no-cache'});
+   if(!response.ok)throw Error('音声データがGitHubにまだ公開されていません。音声生成ワークフローの完了と公開ページへの反映を確認してください。');
+   const m=await response.json();
+   if(m.format!=='TOCFL-AUDIO-V1'||m.bitrate!==48000||!m.decks)throw Error('音声データの形式が違います。最新版のデータを確認してください。');
+   return m;
+ })().catch(e=>{manifestPromise=null;throw e});
+ return manifestPromise;
+}
+function bgReadyControls(){
+ $('bgPrepare').disabled=bg.preparing||!playerItems().length;
+ $('bgDownload').hidden=!bg.source;
+ $('bgClear').hidden=!bg.source;
+}
+function releaseBackground(message){
+ bg.token++;
+ bg.controller?.abort();bg.controller=null;
+ bgAudio.pause();
+ bgAudio.removeAttribute('src');
+ bgAudio.load();
+ try{if('mediaSession'in navigator){navigator.mediaSession.playbackState='none';navigator.mediaSession.metadata=null;for(const action of ['play','pause','seekbackward','seekforward','seekto']){try{navigator.mediaSession.setActionHandler(action,null)}catch(e){}}}}catch(e){}
+ if(bg.objectUrl)URL.revokeObjectURL(bg.objectUrl);
+ bg.objectUrl=null;bg.source=null;bg.stream=false;bg.count=0;bg.scope='';bg.duration=0;bg.preparing=false;
+ $('bgTrackInfo').textContent='';$('bgDownload').removeAttribute('href');
+ $('bgAudioWrap').hidden=true;$('bgFallback').hidden=true;$('bgPlay').textContent='▶ 再生';
+ bgReadyControls();
+ if(message)bgStatus(message);
+}
+pauseBackground=()=>{
+ if(!bgAudio.paused){bgAudio.pause();bgStatus('バックグラウンド音声を一時停止しました。再開は下のプレーヤーから。')}
+};
+invalidateBackground=()=>{
+ if(bg.source||bg.preparing)releaseBackground('選択範囲が変わりました。必要に応じてMP3を作り直してください。');
+ else{bg.token++;bgReadyControls()}
+};
+function validateRange(bank,span){
+ if(!Array.isArray(span)||span.length!==2)throw Error('音声範囲情報が破損しています。');
+ const [start,length]=span;
+ if(!Number.isSafeInteger(start)||!Number.isSafeInteger(length)||start<0||length<1||start+length>bank.size||start%144||length%144)throw Error('音声ファイルのサイズが一致しません。再生成してください。');
+ return bank.slice(start,start+length);
+}
+function assembleBg(bank,deck,items,gap){
+ const indexed=new Map(deck.entries.map(e=>[e.w,e]));
+ const missing=items.filter(item=>{const entry=indexed.get(item.w);return !entry||entry.j!==item.j});
+ if(missing.length)throw Error(missing.length+'項目の音声が現在の単語帳と一致していません。音声生成をやり直すか、通常読み上げをご利用ください。');
+ const parts=[];
+ for(const item of items){
+   const entry=indexed.get(item.w);
+   parts.push(validateRange(bank,entry.zh),validateRange(bank,deck.gaps[gap]),validateRange(bank,entry.ja),validateRange(bank,deck.gaps['600']));
+ }
+ return new Blob(parts,{type:'audio/mpeg'});
+}
+async function prepareBackground(forceDownload=false){
+ const items=playerItems(),l=level(),scope=scopeName(),gap=$('playerGap').value||'1000';
+ if(!items.length){bgStatus('対象の単語がありません。');return}
+ releaseBackground();
+ const token=bg.token;
+ bg.preparing=true;bg.controller=new AbortController();bgReadyControls();
+ bgStatus('音声データを読み込み中… 画面は閉じずにお待ちください。');
+ try{
+   const m=await fetchAudioManifest();
+   if(token!==bg.token)return;
+   const deck=m.decks[l];
+   if(!deck||!Array.isArray(deck.entries)||!deck.gaps||deck.file!=='tocfl_audio_'+l+'.mp3'||typeof deck.sha256!=='string')throw Error('選択したレベルの音声データがありません。');
+   const direct=!forceDownload&&gap==='1000'&&deck.listen?.file==='tocfl_audio_listen_'+l+'.mp3'&&typeof deck.listen.sha256==='string'&&Number.isSafeInteger(deck.listen.bytes)&&deck.listen.bytes>0&&items.length===deck.entries.length&&items.every((item,i)=>item.w===deck.entries[i].w&&item.j===deck.entries[i].j);
+   if(direct){
+     const url=new URL(deck.listen.file,document.baseURI);
+     url.searchParams.set('v',deck.listen.sha256.slice(0,16));
+     bg.source=url.href;bg.stream=true;bg.duration=deck.listen.bytes/6000;
+   }else{
+     const url=new URL(deck.file,document.baseURI);
+     url.searchParams.set('v',deck.sha256.slice(0,16));
+     const response=await fetch(url,{cache:'force-cache',signal:bg.controller.signal});
+     if(!response.ok)throw Error('音声ファイルが見つかりません。GitHub Pagesへの反映を確認してください。');
+     const bank=await response.blob();
+     if(token!==bg.token)return;
+     if(bank.size!==deck.bytes)throw Error('音声ファイルが不完全です。ページを更新してください。');
+     const mp3=assembleBg(bank,deck,items,gap);
+     if(!mp3.size)throw Error('対象の音声がありません。');
+     bg.objectUrl=URL.createObjectURL(mp3);bg.source=bg.objectUrl;bg.duration=mp3.size/6000;
+   }
+   bg.scope=scope;bg.count=items.length;
+   bgAudio.src=bg.source;
+   bgAudio.playbackRate=Number($('playerRate').value)||.9;
+   bgAudio.load();
+   $('bgAudioWrap').hidden=false;
+   $('bgTrackInfo').textContent=scope+' ｜ '+items.length+'項目 ｜ 約'+Math.max(1,Math.round(bg.duration/60))+'分（1倍速）｜ '+(bg.stream?'直接再生':'専用MP3');
+   $('bgDownload').href=bg.source;
+   $('bgDownload').download='TOCFL_'+l+'_'+filter()+'_'+items.length+'.mp3';
+   bgStatus('準備完了。「▶ 再生」を押して音が鳴ったら画面をロックしてください。','ready');
+ }catch(e){if(token===bg.token){manifestPromise=null;bgStatus(e.message||'音声を準備できませんでした。','error')}}
+ finally{if(token===bg.token){bg.preparing=false;bg.controller=null;bgReadyControls()}}
+}
+$('bgPrepare').onclick=()=>prepareBackground();
+$('bgFallback').onclick=()=>prepareBackground(true);
+$('bgPlay').onclick=()=>{
+ if(!bg.source)return;
+ if(!bgAudio.paused){bgAudio.pause();return}
+ if(player.utterance||player.state!=='idle')stopPlayer('通常読み上げを停止しました。',true);
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ bgAudio.playbackRate=Number($('playerRate').value)||.9;
+ bgAudio.play().catch(()=>{bgStatus('再生できませんでした。公開ページへの反映を確認し、もう一度お試しください。','error');if(bg.stream)$('bgFallback').hidden=false});
+};
+$('bgClear').onclick=()=>releaseBackground('音声をクリアしました。');
+// Native audio element keeps one MP3 playing without JS timers.
+bgAudio.addEventListener('play',()=>{
+ if(!bg.source)return;
+ if(player.utterance||player.state!=='idle')stopPlayer('通常読み上げを停止しました。',true);
+ $('bgPlay').textContent='一時停止';
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{
+   if('mediaSession'in navigator&&'MediaMetadata'in window){
+     navigator.mediaSession.metadata=new MediaMetadata({title:'TOCFL '+bg.scope,artist:'中国語 → 日本語',album:'TOCFL 単語帳'});
+     navigator.mediaSession.playbackState='playing';
+      for(const [action,handler] of Object.entries({
+        play:()=>{if(bg.source)bgAudio.play().catch(()=>{});},
+        pause:()=>bgAudio.pause(),
+        seekbackward:(d)=>{bgAudio.currentTime=Math.max(0,bgAudio.currentTime-(d.seekOffset||15));},
+        seekforward:(d)=>{if(Number.isFinite(bgAudio.duration))bgAudio.currentTime=Math.min(bgAudio.duration,bgAudio.currentTime+(d.seekOffset||15));},
+        seekto:(d)=>{if(Number.isFinite(d.seekTime))bgAudio.currentTime=d.seekTime;}
+      })){try{navigator.mediaSession.setActionHandler(action,handler)}catch(e){}}
+   }
+ }catch(e){}
+ bgStatus('再生を開始しています…');
+});
+bgAudio.addEventListener('playing',()=>{if(bg.source)bgStatus('連続MP3再生中。画面をロックできます（端末の動作によります）。','ready')});
+bgAudio.addEventListener('pause',()=>{
+ $('bgPlay').textContent='▶ 再開';
+ if(bg.source&&!bgAudio.ended){bgStatus('一時停止中。▶で再開できます。');try{if(navigator.mediaSession)navigator.mediaSession.playbackState='paused'}catch(e){}}
+});
+bgAudio.addEventListener('ended',()=>{
+ $('bgPlay').textContent='▶ もう一度再生';
+ bgStatus('再生完了：'+bg.count+'項目');try{if(navigator.mediaSession)navigator.mediaSession.playbackState='none'}catch(e){}
+});
+bgAudio.addEventListener('error',()=>{if(bg.source){bgStatus('MP3を再生できませんでした。音声の公開・通信状態をご確認ください。','error');if(bg.stream)$('bgFallback').hidden=false}});
+$('playerRate').addEventListener('change',()=>{if(bg.source)bgAudio.playbackRate=Number($('playerRate').value)||.9});
+$('playerGap').addEventListener('change',()=>{if(bg.source||bg.preparing)releaseBackground('再生間隔を変更しました。「MP3を準備」を押してください。')});
+const oldUpdatePlayerScope=updatePlayerScope;
+updatePlayerScope=()=>{oldUpdatePlayerScope();bgReadyControls()};
+$('bgPrepare').disabled=false;
+bgReadyControls();
+$('bgStatus').textContent='選択中の単語だけを一つのMP3にします。まず「MP3を準備」を押してください。';
+
 $('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='TOCFL_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};$('restore').onclick=()=>$('backup').click();$('backup').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!valid(d))throw Error();if(confirm('現在の記録をバックアップで置き換えますか？')){applyCode(d)}}catch(err){alert('記録を読み込めませんでした。')}e.target.value=''};
 function parseCSV(text){text=text.replace(/^\uFEFF/,'');let delimiter=text.split(/\r?\n/)[0].includes('\t')?'\t':',';let rows=[],row=[],v='',quoted=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){v+='"';i++}else quoted=!quoted}else if(c===delimiter&&!quoted){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(v);if(row.some(s=>s.trim()))rows.push(row);row=[];v=''}else v+=c}row.push(v);if(row.some(s=>s.trim()))rows.push(row);return rows}
 
-$('import').onclick=()=>$('csv').click();$('csv').onchange=async e=>{try{let l=$('importLevel').value,rows=parseCSV(await e.target.files[0].text()),h=rows[0].map(x=>x.trim().toLowerCase()),wi=h.findIndex(x=>/^(word|traditional|hanzi|term|詞語|詞彙|詞目|單字|繁體|単語|中文|chinese)$/.test(x)),pi=h.findIndex(x=>/pinyin|拼音/.test(x)),ji=h.findIndex(x=>/japanese|日本語|日文|和訳|^ja$|^jp$/.test(x));if(wi>=0)rows.shift();else{wi=0;pi=1;ji=2}let m=new Map(db[l].map(x=>[x.w,x]));for(let r of rows){let w=(r[wi]||'').trim(),p=(r[pi]||'').trim(),j=(r[ji]||'').trim();if(!/^[\u3400-\u9fff]/.test(w)||w.length>40)continue;if(m.has(w)){let x=m.get(w);if(p)x.p=p;if(j)x.j=j}else if(m.size<1000)m.set(w,{w,p,j,s:0})}db[l]=[...m.values()];stopPlayer('単語データを更新しました。',true);$('level-'+l.toLowerCase()).checked=true;$('filter-all').checked=true;$('search').value='';draw();save();alert(l+'：'+db[l].length+'語')}catch(err){alert('CSVを読み込めませんでした。')}e.target.value=''};
+$('import').onclick=()=>$('csv').click();$('csv').onchange=async e=>{try{let l=$('importLevel').value,rows=parseCSV(await e.target.files[0].text()),h=rows[0].map(x=>x.trim().toLowerCase()),wi=h.findIndex(x=>/^(word|traditional|hanzi|term|詞語|詞彙|詞目|單字|繁體|単語|中文|chinese)$/.test(x)),pi=h.findIndex(x=>/pinyin|拼音/.test(x)),ji=h.findIndex(x=>/japanese|日本語|日文|和訳|^ja$|^jp$/.test(x));if(wi>=0)rows.shift();else{wi=0;pi=1;ji=2}let m=new Map(db[l].map(x=>[x.w,x]));for(let r of rows){let w=(r[wi]||'').trim(),p=(r[pi]||'').trim(),j=(r[ji]||'').trim();if(!/^[\u3400-\u9fff]/.test(w)||w.length>40)continue;if(m.has(w)){let x=m.get(w);if(p)x.p=p;if(j)x.j=j}else if(m.size<1000)m.set(w,{w,p,j,s:0})}db[l]=[...m.values()];invalidateBackground();stopPlayer('単語データを更新しました。',true);$('level-'+l.toLowerCase()).checked=true;$('filter-all').checked=true;$('search').value='';draw();save();alert(l+'：'+db[l].length+'語')}catch(err){alert('CSVを読み込めませんでした。')}e.target.value=''};
 
 const qArea=$('quizArea');let run=null;let lastWrong=Array.isArray(db.settings?.lastWrong)?db.settings.lastWrong:[];let lastLevel=safeLevel(db.settings?.lastLevel);
 function refreshLast(){ $('quizLast').hidden=lastWrong.length===0; }
 refreshLast();
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeQ(x,l,dir){const k=dir==='zh'?'j':'w';const target=x[k];const other=k==='j'?'w':'j';const gloss=v=>v.replace(/[、・／/（）。\s]/g,'');const g=gloss(x.j);let candidates=shuffle(db[l]).filter(y=>y.w!==x.w&&y[k]!==target&&y.j!==x.j&&!(gloss(y.j).includes(g)||g.includes(gloss(y.j))));const opts=[target];for(const y of candidates){if(!opts.includes(y[k]))opts.push(y[k]);if(opts.length===4)break}return {word:x.w,p:x.p,j:x.j,dir,prompt:x[other],correct:target,options:shuffle(opts)};}
-function startTest(retry=false){if(player.state!=='idle'||player.utterance)stopPlayer('単語テストを開始するため音声を停止しました。',true);const l=retry?lastLevel:level(), scope=$('quizScope').value;let pool=db[l].filter(x=>x.j&&x.w&&(retry?lastWrong.includes(x.w):scope==='all'||scope==='new'&&x.s===0||scope==='ok'&&x.s===1||scope==='ng'&&x.s>=2));if(!pool.length){qArea.innerHTML='<p class="quiz-result">対象の単語がありません。NG判定を付けるか、別の出題範囲を選んでください。</p>';return}const direction=$('quizDir').value;let count=retry?pool.length:Math.min(Number($('quizN').value),pool.length);run={l,qs:shuffle(pool).slice(0,count).map(x=>makeQ(x,l,direction==='mix'?(Math.random()<.5?'zh':'ja'):direction)),i:0,correct:0,wrong:[],apply:$('quizApply').checked,done:false};renderQ()}
+function startTest(retry=false){pauseBackground();if(player.state!=='idle'||player.utterance)stopPlayer('単語テストを開始するため音声を停止しました。',true);const l=retry?lastLevel:level(), scope=$('quizScope').value;let pool=db[l].filter(x=>x.j&&x.w&&(retry?lastWrong.includes(x.w):scope==='all'||scope==='new'&&x.s===0||scope==='ok'&&x.s===1||scope==='ng'&&x.s>=2));if(!pool.length){qArea.innerHTML='<p class="quiz-result">対象の単語がありません。NG判定を付けるか、別の出題範囲を選んでください。</p>';return}const direction=$('quizDir').value;let count=retry?pool.length:Math.min(Number($('quizN').value),pool.length);run={l,qs:shuffle(pool).slice(0,count).map(x=>makeQ(x,l,direction==='mix'?(Math.random()<.5?'zh':'ja'):direction)),i:0,correct:0,wrong:[],apply:$('quizApply').checked,done:false};renderQ()}
 function renderQ(){const q=run.qs[run.i],n=run.qs.length;qArea.innerHTML=`<div class="hint">${levelName(run.l)}　${run.i+1} / ${n}問　正解 ${run.correct}問</div><div class="quiz-bar"><span style="width:${run.i/n*100}%"></span></div><p class="hint">${q.dir==='zh'?'登録されている日本語の意味は？':'登録されている中国語の単語は？'}</p><div class="quiz-word">${esc(q.prompt)}</div><div id="quizOptions"></div><div id="quizFeedback"></div><div class="tools"><button id="quizNext" class="primary" hidden>${run.i+1===n?'結果を見る':'次の問題'}</button><button id="quizStop">終了</button></div>`;q.options.forEach((v,i)=>{let b=document.createElement('button');b.className='quiz-option';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>answer(v,b);$('quizOptions').append(b)});$('quizNext').onclick=()=>{run.i++;if(run.i===n)finish();else renderQ()};$('quizStop').onclick=()=>{run=null;qArea.innerHTML='<p class="hint">テストを終了しました。回答済みの判定は反映済みです（反映ONの場合）。</p>'}}
 function answer(v,b){if(b.disabled)return;const q=run.qs[run.i];const correct=v===q.correct;if(correct)run.correct++;else run.wrong.push(q.word);[...$('quizOptions').children].forEach((btn,i)=>{btn.disabled=true;if(q.options[i]===q.correct)btn.classList.add('right');else if(btn===b)btn.classList.add('wrong')});$('quizFeedback').innerHTML=`<div class="quiz-result"><b>${correct?'正解！':'不正解'}</b><br><strong lang="zh-Hant">${esc(q.word)}</strong>　${esc(q.p)}<br>${esc(q.j)}</div>`;if(run.apply){const x=db[run.l].find(x=>x.w===q.word);if(x)x.s=correct?1:3;save();draw()}$('quizNext').hidden=false;}
 function finish(){run.done=true;lastWrong=run.wrong.slice();lastLevel=run.l;db.settings={...db.settings,lastWrong,lastLevel};save();refreshLast();let n=run.qs.length;qArea.innerHTML=`<div class="quiz-result"><b>${levelName(run.l)}　テスト結果</b><div class="quiz-word">${run.correct} / ${n}問（${Math.round(run.correct/n*100)}%）</div><p>${run.apply?'単語帳のOK／NGに反映済み。':'単語帳の判定は変更していません。'}</p>${lastWrong.length?'<p>間違えた単語：'+lastWrong.map(esc).join('、')+'</p>':'<p>全問正解！</p>'}</div>`;if(lastWrong.length){let b=document.createElement('button');b.className='primary';b.textContent='間違えた単語だけ再テスト';b.onclick=()=>startTest(true);qArea.append(b)}}
@@ -205,12 +368,12 @@ $('quizStart').onclick=()=>startTest(false);$('quizLast').onclick=()=>startTest(
 function codeData(){return snapshot()}
 function encodeCode(d){return btoa(unescape(encodeURIComponent(JSON.stringify(d))))}
 function decodeCode(raw){let t=raw.trim();try{return JSON.parse(t)}catch(e){return JSON.parse(decodeURIComponent(escape(atob(t))))}}
-function applyCode(d){stopPlayer('記録を復元しました。',true);if(d?.format==='TOCFL4'&&d.states&&LEVELS.filter(l=>l==='B1'||l==='B2'||d.states[l]!==undefined).every(l=>Array.isArray(d.states[l])&&d.states[l].every(x=>Array.isArray(x)&&typeof x[0]==='string'&&[1,3].includes(x[1])))){for(const l of LEVELS){if(!d.states[l])continue;const m=new Map(d.states[l]);db[l].forEach(x=>x.s=m.get(x.w)||0)}db.settings={...db.settings,...d.settings}}else if(valid(d)){if(!d.PICK)d.PICK=db.PICK;if(!d.PICK2)d.PICK2=db.PICK2;db=mergeSeed(d)}else throw Error('bad');lastWrong=Array.isArray(db.settings?.lastWrong)?db.settings.lastWrong:[];lastLevel=safeLevel(db.settings?.lastLevel);$('level-'+safeLevel(db.settings?.level).toLowerCase()).checked=true;$('filter-all').checked=true;draw();save();refreshLast();run=null;qArea.innerHTML='';}
+function applyCode(d){invalidateBackground();stopPlayer('記録を復元しました。',true);if(d?.format==='TOCFL4'&&d.states&&LEVELS.filter(l=>l==='B1'||l==='B2'||d.states[l]!==undefined).every(l=>Array.isArray(d.states[l])&&d.states[l].every(x=>Array.isArray(x)&&typeof x[0]==='string'&&[1,3].includes(x[1])))){for(const l of LEVELS){if(!d.states[l])continue;const m=new Map(d.states[l]);db[l].forEach(x=>x.s=m.get(x.w)||0)}db.settings={...db.settings,...d.settings}}else if(valid(d)){if(!d.PICK)d.PICK=db.PICK;if(!d.PICK2)d.PICK2=db.PICK2;db=mergeSeed(d)}else throw Error('bad');lastWrong=Array.isArray(db.settings?.lastWrong)?db.settings.lastWrong:[];lastLevel=safeLevel(db.settings?.lastLevel);$('level-'+safeLevel(db.settings?.level).toLowerCase()).checked=true;$('filter-all').checked=true;draw();save();refreshLast();run=null;qArea.innerHTML='';}
 $('backupCode').onclick=async()=>{const t=$('codeBox');t.value=encodeCode(codeData());try{await navigator.clipboard.writeText(t.value);$('backupMsg').textContent='コードをコピーしました。メモに貼り付けて保存してください。'}catch(e){t.focus();t.select();$('backupMsg').textContent='コードを選択しました。手動でコピーしてメモに保存してください。'}};
 $('restoreCode').onclick=()=>{try{const d=decodeCode($('codeBox').value);if(confirm('現在の判定をバックアップで置き換えますか？')){applyCode(d);$('backupMsg').textContent='復元しました。'}}catch(e){$('backupMsg').textContent='復元できませんでした。コード全体を確認してください。'}};
 $('exportQuick').onclick=()=>$('export').click();$('restoreQuick').onclick=()=>$('restore').click();
 $('copyLive').onclick=async()=>{save();let t=$('liveCode');try{await navigator.clipboard.writeText(t.value);$('portableMsg').textContent='最新の記録コードをコピーしました。メモに保存してください。'}catch(e){t.focus();t.select();$('portableMsg').textContent='自動コピー不可。選択したコードを手動でコピーしてください。'}};
-$('savePortable').onclick=()=>{save();try{let clone=document.documentElement.cloneNode(true);clone.querySelector('#embeddedProgress').textContent=JSON.stringify({savedAt:lastSaved,full:db}).replace(/</g,'\\u003c');clone.querySelector('#quizArea').innerHTML='';clone.querySelectorAll('.player-active').forEach(e=>e.classList.remove('player-active'));clone.querySelector('#playerWord').textContent='—';clone.querySelector('#playerMeaning').textContent='';clone.querySelector('#playerStep').textContent='0 / 0';clone.querySelector('#playerStatus').textContent='音声機能を準備中。プレビューで動作しない場合はSafariで開いてください。';clone.querySelector('#audioPreviewWarning').hidden=false;for(const id of ['tapSpeak','playerRate','playerGap','voiceTest','playStart','playPause','playStop','playNext'])clone.querySelector('#'+id).disabled=true;clone.querySelector('#playerBar').style.width='0%';clone.querySelector('#playerProgress').setAttribute('aria-valuenow','0');clone.querySelectorAll('.js').forEach(e=>e.hidden=true);clone.querySelector('#stats').hidden=true;clone.querySelector('#quizFallback').hidden=false;clone.querySelector('#saveInfo').textContent='記録入りファイル：JavaScript対応ブラウザで開くと記録を復元します。';const checked=new Set([...document.querySelectorAll('input[type=radio]:checked')].map(e=>e.name+'|'+e.value));clone.querySelectorAll('input[type=radio]').forEach(e=>e.toggleAttribute('checked',checked.has(e.name+'|'+e.value)));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+clone.outerHTML],{type:'text/html;charset=utf-8'}));a.download='TOCFL_記録入り_'+new Date().toISOString().slice(0,10)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);$('portableMsg').textContent='保存用ファイルを生成しました。ダウンロード先に残ったことを確認してください。'}catch(e){$('portableMsg').textContent='HTML保存不可。記録コードをコピーして保存してください。'}};
+$('savePortable').onclick=()=>{save();try{let clone=document.documentElement.cloneNode(true);clone.querySelector('#embeddedProgress').textContent=JSON.stringify({savedAt:lastSaved,full:db}).replace(/</g,'\\u003c');clone.querySelector('#quizArea').innerHTML='';clone.querySelector('#backgroundAudio').removeAttribute('src');clone.querySelector('#bgAudioWrap').hidden=true;clone.querySelector('#bgDownload').removeAttribute('href');clone.querySelector('#bgDownload').hidden=true;clone.querySelector('#bgClear').hidden=true;clone.querySelector('#bgFallback').hidden=true;clone.querySelector('#bgPlay').textContent='▶ 再生';clone.querySelector('#bgPrepare').disabled=true;clone.querySelector('#bgStatus').textContent='音声機能を準備中。GitHub公開ページをSafariで開いてください。';clone.querySelector('#bgTrackInfo').textContent='';clone.querySelectorAll('.player-active').forEach(e=>e.classList.remove('player-active'));clone.querySelector('#playerWord').textContent='—';clone.querySelector('#playerMeaning').textContent='';clone.querySelector('#playerStep').textContent='0 / 0';clone.querySelector('#playerStatus').textContent='音声機能を準備中。プレビューで動作しない場合はSafariで開いてください。';clone.querySelector('#audioPreviewWarning').hidden=false;for(const id of ['tapSpeak','playerRate','playerGap','voiceTest','playStart','playPause','playStop','playNext'])clone.querySelector('#'+id).disabled=true;clone.querySelector('#playerBar').style.width='0%';clone.querySelector('#playerProgress').setAttribute('aria-valuenow','0');clone.querySelectorAll('.js').forEach(e=>e.hidden=true);clone.querySelector('#stats').hidden=true;clone.querySelector('#quizFallback').hidden=false;clone.querySelector('#saveInfo').textContent='記録入りファイル：JavaScript対応ブラウザで開くと記録を復元します。';const checked=new Set([...document.querySelectorAll('input[type=radio]:checked')].map(e=>e.name+'|'+e.value));clone.querySelectorAll('input[type=radio]').forEach(e=>e.toggleAttribute('checked',checked.has(e.name+'|'+e.value)));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+clone.outerHTML],{type:'text/html;charset=utf-8'}));a.download='TOCFL_記録入り_'+new Date().toISOString().slice(0,10)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);$('portableMsg').textContent='保存用ファイルを生成しました。ダウンロード先に残ったことを確認してください。'}catch(e){$('portableMsg').textContent='HTML保存不可。記録コードをコピーして保存してください。'}};
 
 
 })();</script></body></html>

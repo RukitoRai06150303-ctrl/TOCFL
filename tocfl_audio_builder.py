@@ -2,6 +2,7 @@
 Input: public index.html vocabulary data only. Output: 4 banks plus a manifest.
 """
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import re
@@ -95,7 +96,7 @@ def make_speaker():
         return clean_audio(np.concatenate(chunks))
     return speech
 
-def build(seed, speaker, out):
+def build(seed, speaker, out, decks=DECKS):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     cache = {}
@@ -106,14 +107,14 @@ def build(seed, speaker, out):
                    "ja": "Kokoro / jf_alpha"},
         "decks": {}
     }
-    total = sum(len(seed[d]) for d in DECKS)
+    total = sum(len(seed[d]) for d in decks)
     done = 0
     def get(lang, text):
         key = (lang, text)
         if key not in cache:
             cache[key] = encode(speaker(lang, text))
         return cache[key]
-    for deck in DECKS:
+    for deck in decks:
         fname = f"tocfl_audio_{deck}.mp3"
         filepath = out / fname
         entries = []
@@ -138,14 +139,93 @@ def build(seed, speaker, out):
         manifest["decks"][deck] = {"file": fname, "bytes": size, "sha256": digest,
                                     "gaps": gaps, "entries": entries}
         print(f"Finished {deck}: {len(entries)} items, {size/1048576:.1f} MiB", flush=True)
-    # Write manifest last, only after every deck is successfully synthesized.
+    # Write manifest last, only after every selected deck is successfully synthesized.
     (out / "tocfl_audio_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return manifest
 
+def combine(seed, source, out):
+    """Check every generated deck against the current vocabulary before publishing."""
+    import shutil
+    source, out = Path(source), Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    combined = None
+    for deck in DECKS:
+        folder = source / ("vocab-audio-" + deck)
+        partial = json.loads((folder / "tocfl_audio_manifest.json").read_text(encoding="utf-8"))
+        if partial.get("format") != "TOCFL-AUDIO-V1" or partial.get("bitrate") != BITRATE:
+            raise ValueError(f"Invalid format: {deck}")
+        data = partial["decks"][deck]
+        expected = [(r["w"], r["j"]) for r in seed[deck]]
+        actual = [(r["w"], r["j"]) for r in data["entries"]]
+        if expected != actual:
+            raise ValueError(f"Vocabulary changed during generation: {deck}")
+        filename = f"tocfl_audio_{deck}.mp3"
+        if data["file"] != filename:
+            raise ValueError(f"Unexpected filename: {deck}")
+        bank = (folder / filename).read_bytes()
+        if len(bank) != data["bytes"] or hashlib.sha256(bank).hexdigest() != data["sha256"]:
+            raise ValueError(f"Corrupt audio bank: {deck}")
+        if not bank or len(bank) % FRAME_BYTES:
+            raise ValueError(f"Wrong MP3 frame size: {deck}")
+        for span in [*data["gaps"].values(), *(r[k] for r in data["entries"] for k in ("zh", "ja"))]:
+            start, length = span
+            if start < 0 or length <= 0 or start % FRAME_BYTES or length % FRAME_BYTES or start + length > len(bank):
+                raise ValueError(f"Invalid clip: {deck}")
+        if combined is None:
+            combined = {**partial, "decks": {}}
+        # Publish the default whole-deck playlist as a real, seekable MP3 URL.
+        # No speech is synthesized again: use the exact clips already verified.
+        listen_name = f"tocfl_audio_listen_{deck}.mp3"
+        listen = out / listen_name
+        with listen.open("wb") as f:
+            for entry in data["entries"]:
+                for start, length in (entry["zh"], data["gaps"]["1000"],
+                                      entry["ja"], data["gaps"]["600"]):
+                    f.write(bank[start:start+length])
+        listen_bytes = listen.stat().st_size
+        if not 0 < listen_bytes < 95*1024*1024:
+            raise RuntimeError(f"Full playlist is too large for GitHub: {deck}: {listen_bytes}")
+        data["listen"] = {"file": listen_name, "bytes": listen_bytes,
+                          "sha256": hashlib.sha256(listen.read_bytes()).hexdigest()}
+        combined["decks"][deck] = data
+        shutil.copyfile(folder / filename, out / filename)
+    (out / "tocfl_audio_manifest.json").write_text(json.dumps(combined, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+def reuse_existing(seed, source, out):
+    """Upgrade already-published V1 audio banks without running synthesis."""
+    import shutil
+    import tempfile
+    source = Path(source)
+    manifest = json.loads((source / "tocfl_audio_manifest.json").read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as tmp:
+        for deck in DECKS:
+            folder = Path(tmp) / ("vocab-audio-" + deck)
+            folder.mkdir()
+            entry = manifest["decks"][deck]
+            filename = f"tocfl_audio_{deck}.mp3"
+            if entry["file"] != filename:
+                raise ValueError(f"Unexpected filename: {deck}")
+            shutil.copyfile(source / filename, folder / filename)
+            partial = {**manifest, "decks": {deck: entry}}
+            (folder / "tocfl_audio_manifest.json").write_text(json.dumps(partial, ensure_ascii=False), encoding="utf-8")
+        combine(seed, tmp, out)
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--deck", choices=DECKS)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--combine", metavar="DIR")
+    mode.add_argument("--reuse", metavar="DIR")
+    parser.add_argument("--out", default="generated-audio")
+    args = parser.parse_args()
     seed = read_seed("index.html")
-    speaker = make_speaker()
-    # Fail early if the language pipelines/model downloads are unusable.
-    for lang, phrase in (("zh", "你好"), ("ja", "こんにちは")):
-        encode(speaker(lang, phrase))
-    build(seed, speaker, Path("generated-audio"))
+    if args.combine:
+        combine(seed, args.combine, args.out)
+    elif args.reuse:
+        reuse_existing(seed, args.reuse, args.out)
+    else:
+        speaker = make_speaker()
+        for lang, phrase in (("zh", "你好"), ("ja", "こんにちは")):
+            encode(speaker(lang, phrase))
+        build(seed, speaker, args.out, (args.deck,) if args.deck else DECKS)
